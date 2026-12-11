@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <title>PokeIdle Multi</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <header id="barra">
+    <span class="logo">PokeIdle</span>
+    <label class="rotulo" for="url">Site:</label>
+    <input id="url" type="text" spellcheck="false">
+    <button id="abrirTodas" title="Salva o endereço e abre em todas as contas">Abrir em todas</button>
+    <button id="nova" class="primario" title="Abre um navegador novo, sem login">+ Nova conta</button>
+    <button id="modo" title="Ver todas em grade ou uma por vez"></button>
+    <button id="recTodas" title="Recarregar todas as contas">Recarregar todas</button>
+    <button id="mudoTodas" title="Silenciar todas">Silenciar todas</button>
+    <button id="guiaBtn" title="Abre/fecha o pokeidleguide.io ao lado das contas">Guia</button>
+    <button id="extBtn" title="Extensões aplicadas em todas as contas">Extensões ▾</button>
+    <label class="rotulo" for="auto">Auto-recarregar:</label>
+    <select id="auto">
+      <option value="0">nunca</option>
+      <option value="15">15 min</option>
+      <option value="30">30 min</option>
+      <option value="60">1 h</option>
+      <option value="120">2 h</option>
+      <option value="240">4 h</option>
+    </select>
+    <label class="rotulo check"><input id="acordado" type="checkbox"> Não deixar o PC dormir</label>
+  </header>
+
+  <nav id="abas"></nav>
+
+  <main id="area">
+    <section id="grade"></section>
+    <div id="vazio" hidden>
+      Nenhuma conta ainda.<br>
+      Clique em <b>"+ Nova conta"</b>: cada uma abre um navegador isolado, sem login.
+    </div>
+    <aside id="guia" hidden>
+      <div class="cab">
+        <span class="nome">Guia</span>
+        <span class="botoes" id="guiaBotoes"></span>
+      </div>
+      <div class="web"></div>
+    </aside>
+  </main>
+
+  <script src="ui.js"></script>
+</body>
+</html>

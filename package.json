@@ -1,0 +1,65 @@
+{
+  "name": "pokeidle-multi",
+  "productName": "PokeIdle Multi",
+  "version": "1.0.0",
+  "description": "Várias contas do PokeIdle numa janela só, cada uma num navegador isolado.",
+  "homepage": "https://github.com/jgmagnani/pokeidle-multi",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux"
+  },
+  "author": "jgmagnani",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "allowScripts": {
+    "electron-winstaller": false
+  },
+  "build": {
+    "appId": "io.github.jgmagnani.pokeidlemulti",
+    "productName": "PokeIdle Multi",
+    "executableName": "pokeidle-multi",
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "PokeIdle-Multi-${version}-windows-portable.exe"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "pacman",
+        "tar.gz"
+      ],
+      "category": "Game",
+      "icon": "build/icon.png",
+      "maintainer": "jgmagnani",
+      "synopsis": "Várias contas do PokeIdle numa janela só",
+      "artifactName": "PokeIdle-Multi-${version}-linux-${arch}.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "jgmagnani",
+      "repo": "pokeidle-multi",
+      "releaseType": "release"
+    }
+  }
+}

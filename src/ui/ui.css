@@ -1,0 +1,147 @@
+:root {
+  --fundo: #16171a;
+  --painel: #222428;
+  --borda: #33363c;
+  --texto: #f2f2f2;
+  --fraco: #9a9ea6;
+  --marca: #e3000f;
+  --marca-hover: #c0000d;
+  --ok: #2eb872;
+  --aviso: #f0a202;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 13px Poppins, "Segoe UI", system-ui, "Noto Sans", Cantarell, Ubuntu, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+body { display: flex; flex-direction: column; }
+
+button, select, input { font: inherit; color: var(--texto); }
+
+button {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover { background: var(--borda); }
+button.primario { background: var(--marca); border-color: var(--marca); font-weight: 600; }
+button.primario:hover { background: var(--marca-hover); }
+
+/* ---------- barra ---------- */
+#barra {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--painel);
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+.logo {
+  background: var(--marca);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 2px 8px;
+  margin-right: 8px;
+}
+.rotulo { color: var(--fraco); margin: 0 2px 0 8px; white-space: nowrap; }
+.rotulo.check { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+#url {
+  width: 280px;
+  min-width: 120px;
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  padding: 4px 6px;
+  user-select: text;
+}
+select { background: var(--fundo); border: 1px solid var(--borda); padding: 3px; }
+input[type=checkbox] { accent-color: var(--marca); }
+
+/* ---------- abas ---------- */
+#abas {
+  display: flex;
+  gap: 4px;
+  padding: 4px 6px 0;
+  overflow-x: auto;
+  flex: none;
+}
+#abas:empty { display: none; }
+.aba {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 110px;
+  max-width: 220px;
+  justify-content: center;
+  color: var(--fraco);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  padding: 5px 14px;
+}
+.aba .rotulo-aba { overflow: hidden; text-overflow: ellipsis; }
+.aba.ativa { background: var(--marca); border-color: var(--marca); color: #fff; font-weight: 600; }
+.aba.arrastando { opacity: .4; }
+.aba.alvo { box-shadow: inset 3px 0 0 var(--aviso); }
+
+/* ---------- área ---------- */
+#area { flex: 1; display: flex; min-height: 0; padding: 3px; gap: 4px; }
+#grade { flex: 1; display: grid; gap: 4px; min-width: 0; }
+#grade[hidden] { display: none; }
+#vazio {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--fraco);
+  font-size: 16px;
+  line-height: 1.7;
+}
+#vazio[hidden] { display: none; }
+
+.celula, #guia {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--borda);
+  min-width: 0;
+  min-height: 0;
+}
+.celula[hidden], #guia[hidden] { display: none; }
+#guia { flex: none; }
+
+.cab {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  padding: 0 4px;
+  background: var(--painel);
+  flex: none;
+  overflow: hidden;
+}
+.cab .nome { font-weight: 700; margin: 0 8px 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; }
+.cab .nome input { width: 140px; background: var(--fundo); border: 1px solid var(--marca); padding: 1px 4px; }
+.cab .botoes { display: flex; gap: 2px; }
+.cab button { padding: 2px 5px; display: flex; align-items: center; }
+.cab svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--fraco); flex: none; }
+.ponto.ok { background: var(--ok); }
+.ponto.carregando { background: var(--aviso); }
+.ponto.erro { background: var(--marca); }
+.aba.ativa .ponto.erro { background: #fff; }
+
+/* onde o navegador da conta é desenhado (por cima, pelo processo principal) */
+.web { flex: 1; background: var(--fundo); }
